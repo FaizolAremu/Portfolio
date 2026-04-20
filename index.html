@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Faizol Aremu | Full Stack Developer &amp; UI/UX Designer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-primary-fixed": "#001356",
+                        "tertiary": "#c4c7c9",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#dce1fb",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "inverse-primary": "#124af0",
+                        "surface-container": "#191f31",
+                        "secondary": "#b7c8e1",
+                        "on-tertiary": "#2d3133",
+                        "on-error": "#690005",
+                        "on-background": "#dce1fb",
+                        "outline-variant": "#434656",
+                        "on-primary-fixed-variant": "#0035be",
+                        "error-container": "#93000a",
+                        "secondary-container": "#3a4a5f",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "outline": "#8e90a2",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-container-lowest": "#070d1f",
+                        "surface": "#0c1324",
+                        "primary-container": "#2e5bff",
+                        "on-secondary-container": "#a9bad3",
+                        "on-secondary": "#213145",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-dim": "#0c1324",
+                        "tertiary-container": "#6a6d6f",
+                        "surface-tint": "#b8c3ff",
+                        "primary": "#b8c3ff",
+                        "surface-variant": "#2e3447",
+                        "surface-container-high": "#23293c",
+                        "on-primary-container": "#efefff",
+                        "error": "#ffb4ab",
+                        "background": "#0c1324",
+                        "on-tertiary-fixed": "#191c1e",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-low": "#151b2d",
+                        "inverse-on-surface": "#2a3043",
+                        "surface-container-highest": "#2e3447",
+                        "on-surface": "#dce1fb",
+                        "on-tertiary-container": "#eef0f2",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-bright": "#33394c",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-primary": "#002388"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hero-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(67, 70, 86, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .glass-card {
+            background: rgba(21, 27, 45, 0.7);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar (JSON Execution) -->
+    <header
+        class="sticky top-0 w-full z-50 bg-[#151b2d]/70 backdrop-blur-xl border-b border-[#434656]/15 shadow-[0_20px_40px_rgba(7,13,31,0.4)]">
+        <nav
+            class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto font-['Manrope'] tracking-tight text-sm font-medium">
+            <div class="text-xl font-black tracking-tighter text-[#dce1fb]">Faizol Aremu</div>
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="text-[#b8c3ff] font-bold border-b-2 border-[#b8c3ff] pb-1" href="#home">Home</a>
+                <a class="text-[#c4c5d9] hover:text-[#dce1fb] transition-colors" href="#about">About</a>
+                <a class="text-[#c4c5d9] hover:text-[#dce1fb] transition-colors" href="#projects">Projects</a>
+                <a class="text-[#c4c5d9] hover:text-[#dce1fb] transition-colors" href="#skills">Skills</a>
+                <a class="text-[#c4c5d9] hover:text-[#dce1fb] transition-colors" href="#services">Services</a>
+                <a class="text-[#c4c5d9] hover:text-[#dce1fb] transition-colors" href="#contact">Contact</a>
+            </div>
+            <button
+                class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed px-6 py-2.5 rounded-xl font-semibold hover:shadow-[0_0_15px_rgba(184,195,255,0.4)] transition-all active:scale-95 transform">
+                Get in Touch
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[921px] flex items-center justify-center overflow-hidden hero-grid" id="home">
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/50 via-surface to-surface pointer-events-none">
+            </div>
+            <div class="container mx-auto px-8 relative z-10 text-center md:text-left">
+                <div class="max-w-4xl">
+                    <span
+                        class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase bg-surface-container-highest text-primary rounded-full border border-outline-variant/10">
+                        Available for new projects
+                    </span>
+                    <h1
+                        class="font-headline text-5xl md:text-8xl font-extrabold tracking-tighter text-on-surface mb-8 leading-[1.1]">
+                        Faizol Aremu | <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">Architecting</span>
+                        the Digital Edge.
+                    </h1>
+                    <p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl mb-12 leading-relaxed">
+                        Building seamless digital experiences with code and design. A fusion of technical logic and
+                        ethereal aesthetics.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed px-8 py-4 rounded-xl font-bold text-center hover:scale-[1.02] transition-transform"
+                            href="#projects">
+                            View Portfolio
+                        </a>
+                        <a class="bg-surface-container-highest text-on-surface px-8 py-4 rounded-xl font-bold border border-outline-variant/20 backdrop-blur-md text-center hover:bg-surface-bright transition-colors"
+                            href="#contact">
+                            Start a Conversation
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Abstract Decorative Element -->
+            <div
+                class="absolute right-[-10%] top-[20%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-32 bg-surface-container-low" id="about">
+            <div class="container mx-auto px-8">
+                <div class="flex flex-col md:flex-row items-center gap-20">
+                    <div class="w-full md:w-1/2 flex justify-center">
+                        <div class="relative group">
+                            <div
+                                class="absolute inset-0 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-700">
+                            </div>
+                            <img alt="Faizol Aremu"
+                                class="relative w-72 h-72 md:w-96 md:h-96 object-cover rounded-full border-4 border-surface-container-highest shadow-2xl"
+                                data-alt="Professional studio portrait of a confident man with a minimalist aesthetic, warm lighting, deep blue background, blurred focus"
+                                src="./Media/IMG-20250504-WA0004(1).jpg" />
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h2 class="font-headline text-4xl md:text-5xl font-bold mb-8">The Philosophy of <br /><span
+                                class="text-primary">Ethereal Architecture</span></h2>
+                        <p class="text-lg text-on-surface-variant leading-loose mb-6">
+                            I am a Full Stack Developer and UI/UX Designer based in the intersection of logic and
+                            creativity. My approach treats every line of code as a structural foundation and every pixel
+                            as an emotional touchpoint.
+                        </p>
+                        <p class="text-lg text-on-surface-variant leading-loose">
+                            With over 1 years of experience, I specialize in building scalable applications that don't
+                            just work—they inspire. I believe that professional technology should feel human, fluid, and
+                            effortless.
+                        </p>
+                        <div class="mt-12 grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-3xl font-black text-primary">10+</div>
+                                <div class="text-sm uppercase tracking-widest text-on-surface-variant mt-2">Projects
+                                    Completed</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-black text-primary">12</div>
+                                <div class="text-sm uppercase tracking-widest text-on-surface-variant mt-2">Design
+                                    Awards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="py-32 bg-surface" id="projects">
+            <div class="container mx-auto px-8">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <h2 class="font-headline text-4xl md:text-6xl font-bold">Featured Works</h2>
+                        <p class="text-on-surface-variant mt-4 max-w-md">A selection of digital experiences where
+                            performance meets elegance.</p>
+                    </div>
+                    <a class="hidden md:flex items-center gap-2 text-primary font-bold hover:underline underline-offset-8"
+                        href="https://github.com/FaizolAremu">
+                        Explore All Projects
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Project Card 1 -->
+                    <div
+                        class="group relative bg-surface-container-high rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="Project Alpha"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Clean minimalist dashboard UI mockup on a laptop screen with dark theme and blue accents, high quality digital render"
+                                src="./Media/webdev-mockup.png" />
+                        </div>
+                        <div class="p-10">
+                            <div class="flex gap-3 mb-4">
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">FinTech</span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">Web
+                                    App</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold mb-4">Web.dev Clone</h3>
+                            <p class="text-on-surface-variant mb-8">Cloned the web.dev homepage to practice modern layout structuring, responsiveness, and clean UI implementation.</p>
+                           
+                            <div class="flex items-center justify-between">
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="https://webdev-omega-lovat.vercel.app/">
+                                    View Project <span class="material-symbols-outlined">north_east</span>
+                                </a>
+
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="https://github.com/FaizolAremu/webdev">
+                                    View Code <span class="material-symbols-outlined">north_east</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div
+                        class="group relative bg-surface-container-high rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="Project Beta"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="High-end e-commerce product landing page for a simple mugs, A2 poster, landscape ID Cards, A4 Courier Bags"
+                                src="./Media/Printivo-mockup.png" />
+                        </div>
+                        <div class="p-10">
+                            <div class="flex gap-3 mb-4">
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">Luxury</span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">E-Commerce</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold mb-4">Printivo Clone (E-commerce UI Project)
+                            </h3>
+                            <p class="text-on-surface-variant mb-8">Built a responsive clone of the Printivo website to
+                                practice real-world e-commerce layout design and product display structure.</p>
+
+                            <div class="flex items-center justify-between">
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="https://printivo-kappa.vercel.app/">
+                                    View Project <span class="material-symbols-outlined">north_east</span>
+                                </a>
+
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="https://github.com/FaizolAremu/Printivo">
+                                    View Code <span class="material-symbols-outlined">north_east</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div
+                        class="group relative bg-surface-container-high rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="Project Alpha"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Clean minimalist dashboard UI mockup on a laptop screen with dark theme and blue accents, high quality digital render"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7iMkdxppbcunAiLzCgSaAsCi94d6sdJEeyKmzIyo3IjAwI1qKuGZvxyI6lU-jNyDvhCy9zqYpRF9ASdZa61TI6N3Vkvv2SfqVqLmmAJRVoy90TDIYkFflPPAA_9leKgwq5lKjmeWItEsStR2NyJO_L3MfLSnrsMsB1TMKa6WOrSxMEmcKmM4hWCESkqHb6QZAlgO5BBzuNFKJV_0mv6oiER1Qm5hZxxfLXgDq9Nk-7yr4ouJw4D9uLvmAY4HSPTmUCb_6Fn7dDg" />
+                        </div>
+                        <div class="p-10">
+                            <div class="flex gap-3 mb-4">
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">FinTech</span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">Web
+                                    App</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold mb-4">Nebula Cloud Banking</h3>
+                            <p class="text-on-surface-variant mb-8">A revolutionary digital banking platform focused on
+                                seamless cross-border transactions and AI-driven wealth management.</p>
+                           
+                            <div class="flex items-center justify-between">
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="#">
+                                    View Project <span class="material-symbols-outlined">north_east</span>
+                                </a>
+
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="#">
+                                    View Code <span class="material-symbols-outlined">north_east</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4 -->
+                    <div
+                        class="group relative bg-surface-container-high rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="Project Alpha"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Clean minimalist dashboard UI mockup on a laptop screen with dark theme and blue accents, high quality digital render"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7iMkdxppbcunAiLzCgSaAsCi94d6sdJEeyKmzIyo3IjAwI1qKuGZvxyI6lU-jNyDvhCy9zqYpRF9ASdZa61TI6N3Vkvv2SfqVqLmmAJRVoy90TDIYkFflPPAA_9leKgwq5lKjmeWItEsStR2NyJO_L3MfLSnrsMsB1TMKa6WOrSxMEmcKmM4hWCESkqHb6QZAlgO5BBzuNFKJV_0mv6oiER1Qm5hZxxfLXgDq9Nk-7yr4ouJw4D9uLvmAY4HSPTmUCb_6Fn7dDg" />
+                        </div>
+                        <div class="p-10">
+                            <div class="flex gap-3 mb-4">
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">FinTech</span>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-surface-container-highest text-primary rounded-full">Web
+                                    App</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold mb-4">Nebula Cloud Banking</h3>
+                            <p class="text-on-surface-variant mb-8">A revolutionary digital banking platform focused on
+                                seamless cross-border transactions and AI-driven wealth management.</p>
+                           
+                            <div class="flex items-center justify-between">
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="#">
+                                    View Project <span class="material-symbols-outlined">north_east</span>
+                                </a>
+
+                                <a class="inline-flex items-center gap-2 font-bold text-primary transition-all hover:text-primary/80 hover:gap-4"
+                                    href="#">
+                                    View Code <span class="material-symbols-outlined">north_east</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                </div>
+            </div>
+        </section>
+        <!-- Skills Section -->
+        <section class="py-32 bg-surface-container-low" id="skills">
+            <div class="container mx-auto px-8">
+                <h2 class="font-headline text-4xl font-bold mb-20 text-center">Technical Arsenal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Frontend -->
+                    <div class="glass-card p-10 rounded-[2rem] border border-outline-variant/10">
+                        <div
+                            class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'opsz' 40;">dvr</span>
+                        </div>
+                        <h3 class="font-headline text-2xl font-bold mb-6">Frontend Architecture</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">React.js</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">TypeScript</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Next.js</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Framer
+                                Motion</span>
+                        </div>
+                    </div>
+                    <!-- Backend -->
+                    <div class="glass-card p-10 rounded-[2rem] border border-outline-variant/10">
+                        <div
+                            class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'opsz' 40;">database</span>
+                        </div>
+                        <h3 class="font-headline text-2xl font-bold mb-6">Backend &amp; Scale</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Node.js</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Python</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">PostgreSQL</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Docker</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">AWS</span>
+                        </div>
+                    </div>
+                    <!-- UI/UX -->
+                    <div class="glass-card p-10 rounded-[2rem] border border-outline-variant/10">
+                        <div
+                            class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'opsz' 40;">palette</span>
+                        </div>
+                        <h3 class="font-headline text-2xl font-bold mb-6">Design Mastery</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Figma</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Adobe
+                                XD</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">Prototyping</span>
+                            <span
+                                class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-full text-sm font-medium border border-outline-variant/10 hover:bg-primary/20 transition-colors">User
+                                Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section class="py-32 bg-surface" id="services">
+            <div class="container mx-auto px-8">
+                <div class="max-w-2xl mx-auto text-center mb-24">
+                    <h2 class="font-headline text-4xl md:text-5xl font-bold mb-6">How I Can Help</h2>
+                    <p class="text-on-surface-variant">I provide comprehensive solutions that cover the entire lifecycle
+                        of a digital product.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="p-8 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors group">
+                        <span class="material-symbols-outlined text-primary mb-6 block text-4xl">code</span>
+                        <h4 class="font-headline font-bold text-xl mb-4">Full Stack Development</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Robust, high-performance backends
+                            paired with reactive frontends.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors group">
+                        <span class="material-symbols-outlined text-primary mb-6 block text-4xl">devices</span>
+                        <h4 class="font-headline font-bold text-xl mb-4">Responsive Web Design</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Interfaces that feel native on any
+                            device, from mobile to ultra-wide desktops.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors group">
+                        <span class="material-symbols-outlined text-primary mb-6 block text-4xl">shopping_bag</span>
+                        <h4 class="font-headline font-bold text-xl mb-4">E-commerce Solutions</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Custom storefronts designed to
+                            maximize conversions and simplify management.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors group">
+                        <span class="material-symbols-outlined text-primary mb-6 block text-4xl">auto_fix_high</span>
+                        <h4 class="font-headline font-bold text-xl mb-4">UI/UX Design</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Crafting emotional connections
+                            through intuitive and stunning visual systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="py-32 bg-surface-container-lowest" id="contact">
+            <div class="container mx-auto px-8">
+                <div
+                    class="bg-surface-container-high rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl border border-outline-variant/10">
+                    <div
+                        class="w-full md:w-1/2 p-12 md:p-20 bg-gradient-to-br from-primary-container/20 to-transparent">
+                        <h2 class="font-headline text-4xl md:text-5xl font-bold mb-8">Ready to build something <span
+                                class="text-primary">extraordinary?</span></h2>
+                        <p class="text-on-surface-variant mb-12 text-lg">I'm currently open for freelance opportunities
+                            and long-term collaborations. Let's discuss your vision.</p>
+                        <div class="space-y-8">
+                            <div class="flex items-center gap-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-widest text-on-surface-variant">Email Me
+                                    </div>
+                                    <div class="font-bold">hello@faizolaremu.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-widest text-on-surface-variant">Call Me</div>
+                                    <div class="font-bold">+234 (0) 800 FA-IZOL</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 mt-16">
+                            <a class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary-fixed transition-all active:scale-90"
+                                href="#">
+                                <span class="material-symbols-outlined">share</span>
+                            </a>
+                            <a class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary-fixed transition-all active:scale-90"
+                                href="#">
+                                <span class="material-symbols-outlined">link</span>
+                            </a>
+                            <a class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary-fixed transition-all active:scale-90"
+                                href="#">
+                                <span class="material-symbols-outlined">chat</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-12 md:p-20">
+                        <form class="space-y-8">
+                            <div class="group">
+                                <label
+                                    class="block text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-3 group-focus-within:text-primary transition-colors">Full
+                                    Name</label>
+                                <input
+                                    class="w-full bg-transparent border-0 border-b border-outline-variant/30 px-0 pb-4 text-on-surface focus:ring-0 focus:border-primary placeholder:text-outline-variant/50 transition-all"
+                                    placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="group">
+                                <label
+                                    class="block text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-3 group-focus-within:text-primary transition-colors">Email
+                                    Address</label>
+                                <input
+                                    class="w-full bg-transparent border-0 border-b border-outline-variant/30 px-0 pb-4 text-on-surface focus:ring-0 focus:border-primary placeholder:text-outline-variant/50 transition-all"
+                                    placeholder="john@example.com" type="email" />
+                            </div>
+                            <div class="group">
+                                <label
+                                    class="block text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-3 group-focus-within:text-primary transition-colors">Your
+                                    Message</label>
+                                <textarea
+                                    class="w-full bg-transparent border-0 border-b border-outline-variant/30 px-0 pb-4 text-on-surface focus:ring-0 focus:border-primary placeholder:text-outline-variant/50 transition-all"
+                                    placeholder="Tell me about your project..." rows="4"></textarea>
+                            </div>
+                            <button
+                                class="w-full py-5 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold text-lg hover:shadow-[0_0_30px_rgba(184,195,255,0.3)] transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer (JSON Execution) -->
+    <footer class="w-full py-12 bg-[#0c1324] border-t border-[#434656]/10">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6 font-['Inter'] text-xs uppercase tracking-widest text-[#b8c3ff]">
+            <div class="text-[#c4c5d9]">© 2024 Faizol Aremu. Ethereal Architect Design.</div>
+            <div class="flex gap-8">
+                <a class="hover:text-[#b8c3ff] transition-colors" href="#">GitHub</a>
+                <a class="hover:text-[#b8c3ff] transition-colors" href="#">LinkedIn</a>
+                <a class="hover:text-[#b8c3ff] transition-colors" href="#">Work</a>
+                <a class="hover:text-[#b8c3ff] transition-colors" href="#">Legal</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
